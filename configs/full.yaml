@@ -1,0 +1,44 @@
+# Full mode: report-scale fixed run. These are the numbers that go in the paper.
+mode: full
+seed: 2026
+
+paths:
+  data_dir: data
+  processed_dir: data/processed
+  images_dir: data/processed/images
+  sample_ids_dir: data/sample_ids
+  results_dir: results
+  raw_pred_dir: results/raw_predictions
+  figures_dir: figures
+
+data:
+  dataset: derek-thomas/ScienceQA
+  train_size: 3000        # extend to 8000 if training is stable and time allows
+  valid_size: 500
+  test_size: 1000         # extend to 2000 / full split if time allows
+  keep_no_image: true
+
+model:
+  backend: hf
+  name: Qwen/Qwen2.5-VL-7B-Instruct
+  dtype: bfloat16
+  load_in_4bit: false
+  device_map: auto
+  max_new_tokens: 256
+
+inference:
+  temperature: 0.7
+  top_p: 0.9
+  self_consistency_k: 5
+  caption_max_new_tokens: 128
+
+usc:
+  calibrator: logistic
+  verifier:
+    enable: true
+    trigger: uncertainty
+    entropy_threshold: 0.80
+    margin_threshold: 0.34
+
+lora:
+  adapter_path: outputs/lora_qwen25vl_scienceqa

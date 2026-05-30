@@ -1,0 +1,52 @@
+run_id,group_type,group_value,n,accuracy
+usc_lora,image,image,489,0.8875
+usc_lora,image,no_image,511,0.8767
+usc_lora,subject,language science,246,0.8333
+usc_lora,subject,natural science,531,0.8908
+usc_lora,subject,social science,223,0.9148
+usc_lora,grade,grade1,3,0.6667
+usc_lora,grade,grade10,22,0.8636
+usc_lora,grade,grade11,21,0.7619
+usc_lora,grade,grade12,16,0.875
+usc_lora,grade,grade2,56,0.875
+usc_lora,grade,grade3,145,0.9241
+usc_lora,grade,grade4,170,0.9412
+usc_lora,grade,grade5,169,0.9172
+usc_lora,grade,grade6,109,0.844
+usc_lora,grade,grade7,136,0.8456
+usc_lora,grade,grade8,123,0.8049
+usc_lora,grade,grade9,30,0.9
+direct_base,image,image,489,0.8916
+direct_base,image,no_image,511,0.8708
+direct_base,subject,language science,246,0.8211
+direct_base,subject,natural science,531,0.9021
+direct_base,subject,social science,223,0.8969
+direct_base,grade,grade1,3,1.0
+direct_base,grade,grade10,22,0.9091
+direct_base,grade,grade11,21,0.8571
+direct_base,grade,grade12,16,0.75
+direct_base,grade,grade2,56,0.8929
+direct_base,grade,grade3,145,0.9448
+direct_base,grade,grade4,170,0.9412
+direct_base,grade,grade5,169,0.9172
+direct_base,grade,grade6,109,0.8349
+direct_base,grade,grade7,136,0.8235
+direct_base,grade,grade8,123,0.7967
+direct_base,grade,grade9,30,0.8333
+direct_lora,image,image,489,0.8855
+direct_lora,image,no_image,511,0.8845
+direct_lora,subject,language science,246,0.8374
+direct_lora,subject,natural science,531,0.8964
+direct_lora,subject,social science,223,0.9103
+direct_lora,grade,grade1,3,1.0
+direct_lora,grade,grade10,22,0.9091
+direct_lora,grade,grade11,21,0.8095
+direct_lora,grade,grade12,16,0.8125
+direct_lora,grade,grade2,56,0.8929
+direct_lora,grade,grade3,145,0.931
+direct_lora,grade,grade4,170,0.9412
+direct_lora,grade,grade5,169,0.9349
+direct_lora,grade,grade6,109,0.844
+direct_lora,grade,grade7,136,0.8235
+direct_lora,grade,grade8,123,0.8049
+direct_lora,grade,grade9,30,0.8667

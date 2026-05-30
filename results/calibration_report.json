@@ -1,0 +1,58 @@
+{
+  "sc_base": {
+    "calibrated": true,
+    "n_valid": 16,
+    "n_test": 32,
+    "ece_before": 0.0312,
+    "ece_after": 0.0625
+  },
+  "sc_lora": {
+    "calibrated": true,
+    "n_valid": 16,
+    "n_test": 32,
+    "ece_before": 0.1094,
+    "ece_after": 0.0312
+  },
+  "usc_lora": {
+    "calibrated": true,
+    "n_valid": 16,
+    "n_test": 32,
+    "ece_before": 0.1406,
+    "ece_after": 0.125
+  },
+  "usc_lora_no_caption": {
+    "calibrated": true,
+    "n_valid": 16,
+    "n_test": 32,
+    "ece_before": 0.1406,
+    "ece_after": 0.125
+  },
+  "usc_lora_no_image": {
+    "calibrated": true,
+    "n_valid": 16,
+    "n_test": 32,
+    "ece_before": 0.1406,
+    "ece_after": 0.125
+  },
+  "usc_lora_no_sc": {
+    "calibrated": true,
+    "n_valid": 16,
+    "n_test": 32,
+    "ece_before": 0.1875,
+    "ece_after": 0.0312
+  },
+  "usc_lora_no_trigger": {
+    "calibrated": true,
+    "n_valid": 16,
+    "n_test": 32,
+    "ece_before": 0.1719,
+    "ece_after": 0.0938
+  },
+  "usc_lora_no_verifier": {
+    "calibrated": true,
+    "n_valid": 16,
+    "n_test": 32,
+    "ece_before": 0.1094,
+    "ece_after": 0.0312
+  }
+}

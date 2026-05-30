@@ -1,0 +1,13 @@
+run_id,model_label,model_name,backend_is_dummy,n,accuracy,macro_f1,valid_answer_rate,ece,brier,avg_seconds,avg_tokens
+text_only_base,Text-only (base),Qwen/Qwen2.5-VL-7B-Instruct,False,1000,0.782,0.6185,1.0,0.218,0.218,0.4696,24.69
+direct_base,Direct VLM (base),Qwen/Qwen2.5-VL-7B-Instruct,False,1000,0.881,0.7086,1.0,0.119,0.119,0.4944,24.93
+caption_base,Caption+Answer (base),Qwen/Qwen2.5-VL-7B-Instruct,False,1000,0.885,0.7141,0.999,0.114,0.114,0.8999,46.98
+sc_base,Self-Consistency (base),Qwen/Qwen2.5-VL-7B-Instruct,False,1000,0.884,0.7138,1.0,0.0275,0.0898,2.5404,125.98
+direct_lora,Direct VLM (LoRA),Qwen/Qwen2.5-VL-7B-Instruct,False,1000,0.885,0.7128,1.0,0.115,0.115,0.4092,18.18
+sc_lora,Self-Consistency (LoRA),Qwen/Qwen2.5-VL-7B-Instruct,False,1000,0.877,0.7068,1.0,0.0282,0.0854,2.0839,91.15
+usc_lora,"USC-VLM (LoRA, full)",Qwen/Qwen2.5-VL-7B-Instruct,False,1000,0.882,0.7102,1.0,0.0366,0.0868,3.1649,140.26
+usc_lora_no_image,USC w/o image,Qwen/Qwen2.5-VL-7B-Instruct,False,1000,0.797,0.629,1.0,0.054,0.1262,3.0713,143.37
+usc_lora_no_caption,USC w/o caption,Qwen/Qwen2.5-VL-7B-Instruct,False,1000,0.882,0.7102,1.0,0.0341,0.0861,2.5284,111.0
+usc_lora_no_sc,USC w/o self-consistency,Qwen/Qwen2.5-VL-7B-Instruct,False,1000,0.878,0.7066,1.0,0.0118,0.0921,1.4652,65.8
+usc_lora_no_verifier,USC w/o verifier,Qwen/Qwen2.5-VL-7B-Instruct,False,1000,0.877,0.7068,1.0,0.0314,0.0842,3.1284,138.59
+usc_lora_no_trigger,USC w/o trigger (always verify),Qwen/Qwen2.5-VL-7B-Instruct,False,1000,0.8,0.659,1.0,0.0215,0.1514,3.5768,159.16

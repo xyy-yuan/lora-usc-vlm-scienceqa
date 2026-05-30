@@ -1,0 +1,13 @@
+run_id,model_label,ece,brier,sel_acc@50,sel_acc@70,sel_acc@90,unc_err_corr
+text_only_base,Text-only (base),0.218,0.218,0.784,0.7829,0.7844,0.0
+direct_base,Direct VLM (base),0.119,0.119,0.892,0.8857,0.8833,0.0
+caption_base,Caption+Answer (base),0.114,0.114,0.894,0.89,0.8889,0.0878
+sc_base,Self-Consistency (base),0.0275,0.0898,0.926,0.93,0.9267,0.3547
+direct_lora,Direct VLM (LoRA),0.115,0.115,0.902,0.8971,0.8856,0.0
+sc_lora,Self-Consistency (LoRA),0.0282,0.0854,0.948,0.9414,0.9222,0.4613
+usc_lora,"USC-VLM (LoRA, full)",0.0366,0.0868,0.946,0.9414,0.92,0.4145
+usc_lora_no_image,USC w/o image,0.054,0.1262,0.914,0.9214,0.8456,0.47
+usc_lora_no_caption,USC w/o caption,0.0341,0.0861,0.948,0.9414,0.9256,0.4208
+usc_lora_no_sc,USC w/o self-consistency,0.0118,0.0921,0.926,0.9171,0.9156,0.3773
+usc_lora_no_verifier,USC w/o verifier,0.0314,0.0842,0.946,0.9414,0.92,0.4711
+usc_lora_no_trigger,USC w/o trigger (always verify),0.0215,0.1514,0.852,0.8543,0.8289,0.2418

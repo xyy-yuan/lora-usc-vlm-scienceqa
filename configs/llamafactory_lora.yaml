@@ -1,0 +1,45 @@
+# RECOMMENDED LoRA training path: LLaMA-Factory.
+# Steps (see 程序运行说明.md for the full walkthrough):
+#   1. python src/build_sft_data.py --config configs/lora.yaml
+#   2. cp configs/llamafactory_dataset_info.json data/processed/dataset_info.json
+#   3. llamafactory-cli train configs/llamafactory_lora.yaml
+# The trained adapter lands in outputs/lora_qwen25vl_scienceqa (matches lora.yaml).
+
+### model
+model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
+trust_remote_code: true
+image_max_pixels: 262144
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target: q_proj,k_proj,v_proj,o_proj
+quantization_bit: 4            # QLoRA -> fits one 48GB 4090
+
+### dataset
+dataset: scienceqa_sft
+dataset_dir: data/processed    # must contain dataset_info.json + sft_*_llamafactory.json
+template: qwen2_vl
+cutoff_len: 1024
+overwrite_cache: true
+preprocessing_num_workers: 8
+
+### output
+output_dir: outputs/lora_qwen25vl_scienceqa
+logging_steps: 10
+save_steps: 200
+plot_loss: true
+overwrite_output_dir: true
+
+### train
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4
+num_train_epochs: 1.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true

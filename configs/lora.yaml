@@ -1,0 +1,30 @@
+# LoRA / QLoRA supervised fine-tuning settings for Qwen2.5-VL on ScienceQA.
+mode: lora
+seed: 2026
+
+base_model: Qwen/Qwen2.5-VL-7B-Instruct
+adapter_out: outputs/lora_qwen25vl_scienceqa
+
+sft_data:
+  train: data/processed/sft_train.jsonl
+  valid: data/processed/sft_valid.jsonl
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  # Attention projections first; expand to MLP only if under-fitting.
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+train:
+  load_in_4bit: true        # QLoRA: fits comfortably on a 48GB 4090
+  dtype: bfloat16
+  epochs: 1                 # 2 only if validation keeps improving
+  per_device_batch_size: 1
+  grad_accum: 16
+  learning_rate: 1.0e-4
+  warmup_ratio: 0.03
+  max_seq_len: 1024
+  logging_steps: 10
+  save_steps: 200
+  eval_steps: 200

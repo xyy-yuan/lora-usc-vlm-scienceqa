@@ -1,0 +1,44 @@
+# Quick mode: small fixed run so a grader or reviewer can reproduce fast.
+mode: quick
+seed: 2026
+
+paths:
+  data_dir: data
+  processed_dir: data/processed
+  images_dir: data/processed/images
+  sample_ids_dir: data/sample_ids
+  results_dir: results
+  raw_pred_dir: results/raw_predictions
+  figures_dir: figures
+
+data:
+  dataset: derek-thomas/ScienceQA   # HuggingFace dataset id
+  train_size: 500
+  valid_size: 100
+  test_size: 200
+  keep_no_image: true               # ScienceQA has text-only questions too
+
+model:
+  backend: hf                       # hf = real Qwen2.5-VL | dummy = offline smoke test
+  name: Qwen/Qwen2.5-VL-7B-Instruct
+  dtype: bfloat16
+  load_in_4bit: false
+  device_map: auto
+  max_new_tokens: 256
+
+inference:
+  temperature: 0.7
+  top_p: 0.9
+  self_consistency_k: 3
+  caption_max_new_tokens: 128
+
+usc:
+  calibrator: logistic              # logistic | none
+  verifier:
+    enable: true
+    trigger: uncertainty            # always | uncertainty | never
+    entropy_threshold: 0.80
+    margin_threshold: 0.34
+
+lora:
+  adapter_path: outputs/lora_qwen25vl_scienceqa
